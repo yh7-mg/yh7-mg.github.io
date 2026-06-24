@@ -3,24 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7c948">
+  <meta name="theme-color" content="#f4b942">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="今天吃什么">
   <title>今天吃什么 - 上海工程技术大学吃饭转盘</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <style>
     :root {
-      --ink: #202124;
-      --muted: #6f6658;
-      --paper: #fffaf0;
-      --panel: rgba(255, 255, 255, 0.74);
-      --line: rgba(52, 41, 22, 0.13);
-      --sun: #f7c948;
-      --tomato: #e84f3d;
-      --leaf: #2f9c67;
-      --sky: #3689e6;
-      --grape: #7c5cff;
-      --shadow: 0 18px 50px rgba(108, 75, 28, 0.18);
+      --ink: #18191d;
+      --muted: #746c62;
+      --line: rgba(30, 24, 18, 0.12);
+      --amber: #f4b942;
+      --green: #3f8f61;
+      --blue: #4f80d9;
+      --red: #d54d3f;
+      --gold: #c98a20;
+      --rain: #3a8fa5;
+      --shadow: 0 22px 58px rgba(83, 58, 23, 0.2);
     }
 
     * {
@@ -35,9 +34,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
         "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(247, 201, 72, 0.42), transparent 28%),
-        radial-gradient(circle at 90% 0%, rgba(54, 137, 230, 0.18), transparent 24%),
-        linear-gradient(180deg, #fff5d9 0%, #f9efe1 45%, #eef8f1 100%);
+        radial-gradient(circle at 16% 8%, rgba(244, 185, 66, 0.42), transparent 25%),
+        radial-gradient(circle at 92% 4%, rgba(58, 143, 165, 0.18), transparent 26%),
+        linear-gradient(180deg, #fff6dc 0%, #fbf1e2 48%, #edf7f1 100%);
     }
 
     body {
@@ -60,150 +59,197 @@
       padding: 18px 16px 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .topbar {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      min-width: 0;
+      gap: 14px;
+      padding-top: 4px;
     }
 
     .eyebrow {
-      margin: 0 0 4px;
+      margin: 0 0 7px;
       color: var(--muted);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     h1 {
       margin: 0;
-      font-size: 31px;
-      line-height: 1.06;
+      font-size: clamp(34px, 10vw, 48px);
+      line-height: 0.98;
       letter-spacing: 0;
     }
 
-    .streak {
+    .mini-card {
       flex: 0 0 auto;
-      min-width: 78px;
-      padding: 10px 12px;
+      min-width: 84px;
+      padding: 9px 10px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.58);
-      box-shadow: 0 8px 22px rgba(133, 97, 48, 0.1);
+      background: rgba(255, 255, 255, 0.64);
+      box-shadow: 0 10px 24px rgba(123, 88, 34, 0.12);
       text-align: center;
     }
 
-    .streak strong {
+    .mini-card strong {
       display: block;
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1;
     }
 
-    .streak span {
+    .mini-card span {
       display: block;
-      margin-top: 4px;
+      margin-top: 5px;
       color: var(--muted);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-btn {
+      min-height: 48px;
+      padding: 7px 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.62);
+      color: #4a3d30;
+      box-shadow: 0 8px 18px rgba(87, 61, 26, 0.08);
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .mode-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
     }
 
     .stage {
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 390px;
-      padding: 14px 0 8px;
-    }
-
-    .plate-shadow {
-      position: absolute;
-      bottom: 18px;
-      width: 68%;
-      height: 24px;
-      border-radius: 999px;
-      background: rgba(91, 61, 24, 0.14);
-      filter: blur(9px);
+      min-height: 386px;
+      padding: 8px 0 4px;
     }
 
     .pointer {
       position: absolute;
-      top: 9px;
+      top: 8px;
       z-index: 5;
+      width: 42px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 7px 5px rgba(90, 48, 24, 0.2));
+    }
+
+    .pointer::before {
+      content: "";
       width: 0;
       height: 0;
-      border-left: 18px solid transparent;
-      border-right: 18px solid transparent;
-      border-top: 34px solid var(--tomato);
-      filter: drop-shadow(0 5px 4px rgba(100, 43, 25, 0.2));
+      border-left: 21px solid transparent;
+      border-right: 21px solid transparent;
+      border-top: 42px solid var(--red);
     }
 
     .wheel-shell {
       position: relative;
-      width: min(84vw, 348px);
+      width: min(86vw, 354px);
       aspect-ratio: 1;
       border-radius: 50%;
       display: grid;
       place-items: center;
+      background: #fffdf5;
       box-shadow: var(--shadow);
+    }
+
+    .wheel-shell::before,
+    .wheel-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .wheel-shell::before {
+      inset: -10px;
+      border: 10px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(36, 25, 13, 0.08);
+    }
+
+    .wheel-shell::after {
+      inset: 11px;
+      border: 1px solid rgba(47, 38, 27, 0.16);
     }
 
     canvas {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #fff;
-      border: 9px solid #fffaf1;
-      box-shadow: inset 0 0 0 1px rgba(60, 42, 20, 0.12);
-      transition: transform 4.2s cubic-bezier(0.12, 0.76, 0.16, 1);
+      transition: transform 4.4s cubic-bezier(0.12, 0.78, 0.12, 1);
       will-change: transform;
     }
 
     .hub {
       position: absolute;
-      width: 34%;
+      width: 35%;
       aspect-ratio: 1;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      padding: 14px;
-      background: #fffaf1;
-      color: #52391f;
-      border: 1px solid rgba(64, 43, 20, 0.16);
-      box-shadow: 0 8px 20px rgba(85, 54, 20, 0.18);
+      padding: 12px;
+      background: #fffaf0;
+      color: #47321d;
+      border: 1px solid rgba(60, 42, 20, 0.14);
+      box-shadow: 0 10px 22px rgba(92, 58, 24, 0.18);
       text-align: center;
-      font-weight: 900;
-      line-height: 1.18;
+      font-size: 19px;
+      font-weight: 950;
+      line-height: 1.16;
+    }
+
+    .plate-shadow {
+      position: absolute;
+      bottom: 7px;
+      width: 64%;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(89, 61, 24, 0.13);
+      filter: blur(9px);
     }
 
     .actions {
       display: grid;
-      grid-template-columns: 1fr 48px;
+      grid-template-columns: 1fr 52px;
       gap: 10px;
     }
 
     .spin-btn,
     .icon-btn {
-      height: 52px;
+      height: 54px;
       border-radius: 8px;
-      box-shadow: 0 10px 22px rgba(190, 110, 26, 0.22);
+      box-shadow: 0 13px 25px rgba(108, 74, 30, 0.16);
     }
 
     .spin-btn {
       background: var(--ink);
       color: #fff;
-      font-size: 17px;
-      font-weight: 900;
+      font-size: 18px;
+      font-weight: 950;
     }
 
     .spin-btn:disabled {
-      cursor: wait;
       opacity: 0.72;
+      cursor: wait;
     }
 
     .icon-btn {
@@ -215,102 +261,205 @@
       font-size: 22px;
     }
 
-    .result {
+    .result,
+    .history {
+      position: relative;
+      overflow: hidden;
       padding: 16px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: var(--panel);
-      box-shadow: 0 10px 26px rgba(99, 69, 28, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 14px 32px rgba(96, 66, 28, 0.13);
       backdrop-filter: blur(14px);
     }
 
-    .result-meta {
+    .result::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 7px;
+      background: var(--green);
+    }
+
+    .result.rare::before {
+      background: linear-gradient(180deg, #f5cf72, #d54d3f);
+    }
+
+    .result.rain::before {
+      background: linear-gradient(180deg, #74c7d3, #3a8fa5);
+    }
+
+    .result-meta,
+    .history-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
+      padding-left: 5px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       min-height: 26px;
-      padding: 0 9px;
+      padding: 0 10px;
       border-radius: 999px;
       color: #fff;
+      background: var(--ink);
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 950;
       white-space: nowrap;
     }
 
-    .prob {
+    .prob,
+    .history-note {
       color: var(--muted);
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 850;
+      white-space: nowrap;
     }
 
     .food-name {
       margin: 0;
-      font-size: 28px;
-      line-height: 1.18;
+      padding-left: 5px;
+      font-size: clamp(30px, 9vw, 42px);
+      line-height: 1.08;
       letter-spacing: 0;
     }
 
     .reason {
-      margin: 8px 0 0;
+      margin: 9px 0 0;
+      padding-left: 5px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.55;
     }
 
-    .chips {
+    .rare-strip,
+    .history-stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
-    .chip {
-      min-height: 44px;
-      padding: 7px 5px;
-      border: 1px solid var(--line);
+    .rare-chip,
+    .stat-chip {
+      min-height: 54px;
+      padding: 8px 6px;
+      border: 1px solid rgba(171, 114, 33, 0.24);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.62);
-      color: #4c3d2c;
+      background: linear-gradient(180deg, rgba(255, 247, 225, 0.95), rgba(255, 255, 255, 0.66));
+      color: #5a3a12;
+      box-shadow: 0 9px 18px rgba(121, 76, 18, 0.08);
+      text-align: center;
+    }
+
+    .rare-chip strong,
+    .stat-chip strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .rare-chip span,
+    .stat-chip span {
+      display: block;
+      margin-top: 5px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .history {
+      padding-bottom: 14px;
+    }
+
+    .history h2 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .clear-btn {
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: rgba(24, 25, 29, 0.08);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 900;
     }
 
-    .chip.active {
-      color: #fff;
-      background: var(--ink);
-      border-color: var(--ink);
+    .recent {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
     }
 
-    .list {
+    .recent-row {
+      min-height: 34px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #4e4030;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .recent-row small {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .empty {
+      margin: 10px 0 0;
+      padding: 0 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .menu {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
-    .item {
+    .menu-item {
       min-height: 42px;
       padding: 9px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.56);
       border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.58);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 850;
     }
 
-    .item small {
+    .menu-item span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .menu-item small {
+      flex: 0 0 auto;
       color: var(--muted);
       font-size: 11px;
-      white-space: nowrap;
+      font-weight: 850;
     }
 
     .toast {
@@ -322,10 +471,10 @@
       width: min(calc(100vw - 32px), 440px);
       padding: 12px 14px;
       border-radius: 8px;
-      background: rgba(32, 33, 36, 0.92);
+      background: rgba(24, 25, 29, 0.93);
       color: #fff;
       text-align: center;
-      font-weight: 800;
+      font-weight: 900;
       opacity: 0;
       pointer-events: none;
       transition: opacity 180ms ease, transform 180ms ease;
@@ -342,19 +491,17 @@
         padding-right: 12px;
       }
 
-      h1 {
-        font-size: 27px;
-      }
-
       .stage {
-        min-height: 350px;
+        min-height: 344px;
       }
 
-      .food-name {
-        font-size: 25px;
+      .hub {
+        font-size: 17px;
       }
 
-      .chips {
+      .rare-strip,
+      .history-stats,
+      .mode-row {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -363,20 +510,26 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <div class="brand">
-        <p class="eyebrow">上海工程技术大学吃饭转盘</p>
+      <div>
+        <p class="eyebrow">上海工程技术大学</p>
         <h1>今天吃什么</h1>
       </div>
-      <div class="streak" aria-label="菜单数量">
-        <strong id="count">27</strong>
+      <div class="mini-card" aria-label="候选数量">
+        <strong id="itemCount">20</strong>
         <span>个选择</span>
       </div>
     </header>
 
+    <nav class="mode-row" aria-label="模式切换">
+      <button class="mode-btn active" data-mode="normal">日常模式</button>
+      <button class="mode-btn" data-mode="weekend">周末吃好</button>
+      <button class="mode-btn" data-mode="rain">下雨近点</button>
+    </nav>
+
     <section class="stage" aria-label="吃饭转盘">
       <div class="pointer" aria-hidden="true"></div>
       <div class="wheel-shell">
-        <canvas id="wheel" width="900" height="900"></canvas>
+        <canvas id="wheel" width="1000" height="1000"></canvas>
         <div class="hub">点一下<br>开饭</div>
       </div>
       <div class="plate-shadow" aria-hidden="true"></div>
@@ -387,195 +540,337 @@
       <button id="again" class="icon-btn" aria-label="再来一次" title="再来一次">↻</button>
     </section>
 
-    <section class="result" aria-live="polite">
+    <section id="result" class="result" aria-live="polite">
       <div class="result-meta">
-        <span id="tier" class="pill">还没开转</span>
-        <span id="prob" class="prob">按你给的 70 / 20 / 8 / 2 概率</span>
+        <span id="tier" class="pill">日常模式</span>
+        <span id="prob" class="prob">隐藏款合计 3.5%</span>
       </div>
-      <h2 id="food" class="food-name">先深呼吸，再交给转盘</h2>
-      <p id="reason" class="reason">选择困难的时候，概率就是今天的饭搭子。点“开始转盘”让它替你做决定。</p>
+      <h2 id="food" class="food-name">常规好好吃，隐藏款看命</h2>
+      <p id="reason" class="reason">日常模式里牛new 0.5%，丰茂烤串 1%，烤鱼 1%，海底捞 1%。</p>
     </section>
 
-    <nav class="chips" aria-label="快速模式">
-      <button class="chip active" data-mode="all">全部</button>
-      <button class="chip" data-mode="daily">日常 70%</button>
-      <button class="chip" data-mode="better">改善 20%</button>
-      <button class="chip" data-mode="treat">快乐 8%</button>
-    </nav>
+    <section id="rareStrip" class="rare-strip" aria-label="隐藏款概率"></section>
 
-    <section id="list" class="list" aria-label="当前菜单"></section>
+    <section class="history" aria-label="隐藏款记录">
+      <div class="history-head">
+        <div>
+          <h2>隐藏款记录</h2>
+          <span id="historyNote" class="history-note">还没抽中过，等一个名场面。</span>
+        </div>
+        <button id="clearHistory" class="clear-btn">清空</button>
+      </div>
+      <div id="historyStats" class="history-stats"></div>
+      <div id="recentWins" class="recent"></div>
+    </section>
+
+    <section id="menu" class="menu" aria-label="当前菜单"></section>
   </main>
 
   <div id="toast" class="toast" role="status"></div>
 
   <script>
-    const tiers = [
-      {
-        id: "daily",
-        name: "日常稳妥",
-        totalWeight: 70,
-        color: "#2f9c67",
-        foods: ["米线", "自选菜", "小面", "披萨", "炒饭", "飞行餐厅", "水煮肉片", "烤盘饭", "二食堂一楼"],
-        reason: "这组是你的高概率池，适合没精力纠结、想快点吃上饭的时候。"
-      },
-      {
-        id: "better",
-        name: "稍微改善",
-        totalWeight: 20,
-        color: "#3689e6",
-        foods: ["牛小儒", "周妈砂锅", "巷子面", "张亮麻辣烫", "西安肉夹馍", "小杨生煎", "煲鼎记"],
-        reason: "这组更像换换口味，价格和距离通常还能接受。"
-      },
-      {
-        id: "treat",
-        name: "快乐加餐",
-        totalWeight: 8,
-        color: "#7c5cff",
-        foods: ["丰茂烤串", "西餐自助", "比格披萨", "烤鱼", "长亭外", "烤肉", "药膳鸡", "港式餐厅", "泰妈"],
-        reason: "这组属于今天值得庆祝一下，或者真的需要被美食安慰。"
-      },
-      {
-        id: "rare",
-        name: "命运暴击",
-        totalWeight: 2,
-        color: "#e84f3d",
-        foods: ["牛new", "海底捞"],
-        reason: "小概率事件出现了，说明今天的转盘很懂仪式感。"
-      }
+    const STORAGE_KEY = "suesFoodWheelRareHistoryV3";
+    const rareNames = ["牛new", "丰茂烤串", "烤鱼", "海底捞"];
+
+    const baseItems = [
+      { name: "米线", group: "daily" },
+      { name: "自选菜", group: "daily" },
+      { name: "小面", group: "daily" },
+      { name: "披萨", group: "daily" },
+      { name: "炒饭", group: "daily" },
+      { name: "飞行餐厅", group: "daily" },
+      { name: "水煮肉片", group: "daily" },
+      { name: "烤盘饭", group: "daily" },
+      { name: "二食堂一楼", group: "daily" },
+      { name: "牛小儒", group: "comfort" },
+      { name: "周妈砂锅", group: "comfort" },
+      { name: "巷子面", group: "comfort" },
+      { name: "张亮麻辣烫", group: "comfort" },
+      { name: "西安肉夹馍", group: "comfort" },
+      { name: "小杨生煎", group: "comfort" },
+      { name: "煲鼎记", group: "comfort" },
+      { name: "牛new", group: "rare" },
+      { name: "丰茂烤串", group: "rare" },
+      { name: "烤鱼", group: "rare" },
+      { name: "海底捞", group: "rare" }
     ];
 
-    const palettes = ["#f7c948", "#2f9c67", "#3689e6", "#e84f3d", "#7c5cff", "#f59f00", "#12a594", "#d64550"];
+    const modes = {
+      normal: {
+        label: "日常模式",
+        intro: "常规好好吃，隐藏款看命",
+        hint: "日常模式里牛new 0.5%，丰茂烤串 1%，烤鱼 1%，海底捞 1%。",
+        weights: {
+          daily: 8,
+          comfort: 3.5,
+          rare: { "牛new": 0.5, "丰茂烤串": 1, "烤鱼": 1, "海底捞": 1 }
+        }
+      },
+      weekend: {
+        label: "周末吃好",
+        intro: "周末了，概率也稍微大方点",
+        hint: "周末模式会明显提高隐藏款概率，适合想认真吃顿好的时候。",
+        weights: {
+          daily: 3,
+          comfort: 5,
+          rare: { "牛new": 8, "丰茂烤串": 10, "烤鱼": 10, "海底捞": 10 }
+        }
+      },
+      rain: {
+        label: "下雨近点",
+        intro: "别淋雨了，抽近一点的",
+        hint: "下雨模式只保留米线、自选菜、小面、炒饭、飞行餐厅、水煮肉片、二食堂一楼、周妈砂锅、巷子面、张亮麻辣烫。",
+        rainOnly: ["米线", "自选菜", "小面", "炒饭", "飞行餐厅", "水煮肉片", "二食堂一楼", "周妈砂锅", "巷子面", "张亮麻辣烫"],
+        weights: {
+          rain: 10
+        }
+      }
+    };
+
+    const colors = {
+      daily: ["#478f62", "#3f815c"],
+      comfort: ["#4f80d9", "#416fc0"],
+      rare: ["#cf9630", "#bd7b23"],
+      rain: ["#4da5b8", "#3a8fa5"]
+    };
+
+    const notes = {
+      daily: "今天适合快速结束纠结，吃点熟悉又稳的。",
+      comfort: "转盘给了一个稍微换口味的理由。",
+      rare: "隐藏款命中了，今天可以认真快乐一下。",
+      rain: "下雨天别走太远，先吃上热乎的。"
+    };
+
     const canvas = document.getElementById("wheel");
     const ctx = canvas.getContext("2d");
     const spinButton = document.getElementById("spin");
     const againButton = document.getElementById("again");
+    const resultCard = document.getElementById("result");
     const foodEl = document.getElementById("food");
     const tierEl = document.getElementById("tier");
     const probEl = document.getElementById("prob");
     const reasonEl = document.getElementById("reason");
-    const listEl = document.getElementById("list");
-    const countEl = document.getElementById("count");
+    const menuEl = document.getElementById("menu");
+    const rareStripEl = document.getElementById("rareStrip");
+    const historyStatsEl = document.getElementById("historyStats");
+    const recentWinsEl = document.getElementById("recentWins");
+    const historyNoteEl = document.getElementById("historyNote");
+    const clearHistoryButton = document.getElementById("clearHistory");
+    const itemCountEl = document.getElementById("itemCount");
     const toastEl = document.getElementById("toast");
-    const chips = Array.from(document.querySelectorAll(".chip"));
+    const modeButtons = Array.from(document.querySelectorAll(".mode-btn"));
 
-    let mode = "all";
+    let activeMode = "normal";
     let rotation = 0;
     let spinning = false;
     let toastTimer;
 
-    const allEntries = tiers.flatMap((tier) => {
-      const itemWeight = tier.totalWeight / tier.foods.length;
-      return tier.foods.map((food) => ({
-        food,
-        tierId: tier.id,
-        tierName: tier.name,
-        tierColor: tier.color,
-        weight: itemWeight,
-        probability: itemWeight,
-        reason: tier.reason
-      }));
-    });
+    function buildItems(modeKey) {
+      const mode = modes[modeKey];
+      if (modeKey === "rain") {
+        return mode.rainOnly.map((name) => ({
+          name,
+          group: "rain",
+          label: "下雨近点",
+          color: "#3a8fa5",
+          weight: mode.weights.rain,
+          note: notes.rain
+        }));
+      }
 
-    function currentEntries() {
-      if (mode === "all") return allEntries;
-      return allEntries.filter((entry) => entry.tierId === mode);
+      return baseItems.map((item) => {
+        const isRare = item.group === "rare";
+        const weight = isRare ? mode.weights.rare[item.name] : mode.weights[item.group];
+        return {
+          ...item,
+          label: isRare ? "快乐隐藏款" : item.group === "daily" ? "日常稳妥" : "换换口味",
+          color: isRare ? "#c98a20" : item.group === "daily" ? "#3f8f61" : "#4f80d9",
+          weight,
+          note: notes[item.group]
+        };
+      });
     }
 
-    function totalWeight(entries) {
-      return entries.reduce((sum, entry) => sum + entry.weight, 0);
+    function buildVisualItems(items) {
+      const regular = items.filter((item) => item.group !== "rare");
+      const hasRare = items.some((item) => item.group === "rare");
+      if (!hasRare) return regular;
+      return [
+        ...regular,
+        {
+          name: "隐藏款",
+          group: "rare",
+          label: "低概率彩蛋",
+          color: "#c98a20",
+          weight: 0,
+          note: notes.rare
+        }
+      ];
     }
 
-    function drawWheel(entries) {
+    function totalWeight(items) {
+      return items.reduce((sum, item) => sum + item.weight, 0);
+    }
+
+    function probability(item, items) {
+      return (item.weight / totalWeight(items)) * 100;
+    }
+
+    function formatProb(value) {
+      return Number.isInteger(value) ? `${value}%` : `${value.toFixed(1)}%`;
+    }
+
+    function currentItems() {
+      return buildItems(activeMode);
+    }
+
+    function weightedPick(items) {
+      let cursor = Math.random() * totalWeight(items);
+      for (const item of items) {
+        cursor -= item.weight;
+        if (cursor <= 0) return item;
+      }
+      return items[items.length - 1];
+    }
+
+    function visualIndexFor(item, visualItems) {
+      if (item.group === "rare") return visualItems.length - 1;
+      return visualItems.findIndex((visual) => visual.name === item.name);
+    }
+
+    function drawWheel() {
+      const items = currentItems();
+      const visualItems = buildVisualItems(items);
       const size = canvas.width;
       const center = size / 2;
-      const radius = center - 18;
-      const total = totalWeight(entries);
-      let start = -Math.PI / 2;
+      const radius = center - 30;
+      const segment = (Math.PI * 2) / visualItems.length;
 
       ctx.clearRect(0, 0, size, size);
       ctx.save();
       ctx.translate(center, center);
 
-      entries.forEach((entry, index) => {
-        const angle = (entry.weight / total) * Math.PI * 2;
-        const end = start + angle;
+      visualItems.forEach((item, index) => {
+        const start = -Math.PI / 2 + index * segment;
+        const end = start + segment;
+        const palette = colors[item.group];
+
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.arc(0, 0, radius, start, end);
         ctx.closePath();
-        ctx.fillStyle = mode === "all" ? entry.tierColor : palettes[index % palettes.length];
+        ctx.fillStyle = palette[index % 2];
         ctx.fill();
 
-        ctx.strokeStyle = "rgba(255,255,255,0.72)";
+        ctx.strokeStyle = "rgba(255,255,255,0.7)";
         ctx.lineWidth = 5;
         ctx.stroke();
 
-        const mid = start + angle / 2;
+        const mid = start + segment / 2;
         ctx.save();
         ctx.rotate(mid);
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#fff";
-        ctx.font = "800 31px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
-        ctx.shadowColor = "rgba(0,0,0,0.22)";
+        ctx.shadowColor = "rgba(0,0,0,0.2)";
         ctx.shadowBlur = 4;
-        const label = entry.food.length > 5 ? entry.food.slice(0, 5) : entry.food;
-        ctx.fillText(label, radius - 38, 0);
+        ctx.font = "900 30px -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif";
+        const label = item.name.length > 5 ? item.name.slice(0, 5) : item.name;
+        ctx.fillText(label, radius - 46, 0);
         ctx.restore();
-
-        start = end;
       });
 
       ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.36, 0, Math.PI * 2);
+      ctx.fillStyle = "#fffaf0";
+      ctx.fill();
+
+      ctx.beginPath();
       ctx.arc(0, 0, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(62, 43, 18, 0.18)";
+      ctx.strokeStyle = "rgba(37, 30, 22, 0.14)";
       ctx.lineWidth = 8;
       ctx.stroke();
       ctx.restore();
     }
 
-    function renderList(entries) {
-      countEl.textContent = entries.length;
-      listEl.innerHTML = entries.map((entry) => {
-        const probability = mode === "all"
-          ? `${entry.probability.toFixed(1)}%`
-          : `${(100 / entries.length).toFixed(1)}%`;
-        return `<div class="item"><span>${entry.food}</span><small>${probability}</small></div>`;
-      }).join("");
-    }
-
-    function weightedPick(entries) {
-      const total = totalWeight(entries);
-      let cursor = Math.random() * total;
-      for (const entry of entries) {
-        cursor -= entry.weight;
-        if (cursor <= 0) return entry;
+    function renderRareStrip() {
+      const items = currentItems();
+      const rareItems = items.filter((item) => item.group === "rare");
+      if (!rareItems.length) {
+        rareStripEl.innerHTML = '<div class="rare-chip"><strong>下雨模式</strong><span>隐藏款关闭</span></div>';
+        return;
       }
-      return entries[entries.length - 1];
+
+      rareStripEl.innerHTML = rareItems.map((item) => (
+        `<div class="rare-chip"><strong>${item.name}</strong><span>${formatProb(probability(item, items))}</span></div>`
+      )).join("");
     }
 
-    function locateEntry(entries, picked) {
-      const total = totalWeight(entries);
-      let start = 0;
-      for (const entry of entries) {
-        const sweep = (entry.weight / total) * 360;
-        if (entry === picked || entry.food === picked.food) {
-          return start + sweep / 2;
-        }
-        start += sweep;
+    function renderMenu() {
+      const items = currentItems();
+      itemCountEl.textContent = items.length;
+      menuEl.innerHTML = items
+        .filter((item) => item.group !== "rare")
+        .map((item) => (
+          `<div class="menu-item"><span>${item.name}</span><small>${formatProb(probability(item, items))}</small></div>`
+        ))
+        .join("");
+    }
+
+    function loadHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
       }
-      return 0;
     }
 
-    function showResult(entry, entries) {
-      const shownProbability = mode === "all"
-        ? `${entry.probability.toFixed(1)}%`
-        : `${(100 / entries.length).toFixed(1)}%`;
-      foodEl.textContent = entry.food;
-      tierEl.textContent = entry.tierName;
-      tierEl.style.background = entry.tierColor;
-      probEl.textContent = `本次池内概率 ${shownProbability}`;
-      reasonEl.textContent = entry.reason;
+    function saveHistory(history) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(0, 80)));
+    }
+
+    function todayText() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function recordRareWin(item) {
+      const history = loadHistory();
+      history.unshift({
+        name: item.name,
+        date: todayText(),
+        mode: modes[activeMode].label,
+        time: Date.now()
+      });
+      saveHistory(history);
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const history = loadHistory();
+      const counts = rareNames.reduce((map, name) => {
+        map[name] = history.filter((entry) => entry.name === name).length;
+        return map;
+      }, {});
+      const total = history.length;
+
+      historyNoteEl.textContent = total ? `累计命中 ${total} 次，最近一次 ${history[0].date}` : "还没抽中过，等一个名场面。";
+      historyStatsEl.innerHTML = rareNames.map((name) => (
+        `<div class="stat-chip"><strong>${name}</strong><span>${counts[name]} 次</span></div>`
+      )).join("");
+
+      if (!history.length) {
+        recentWinsEl.innerHTML = '<p class="empty">抽到隐藏款后，这里会自动记录日期、模式和次数。</p>';
+        return;
+      }
+
+      recentWinsEl.innerHTML = history.slice(0, 5).map((entry) => (
+        `<div class="recent-row"><span>${entry.name} · ${entry.mode}</span><small>${entry.date}</small></div>`
+      )).join("");
     }
 
     function showToast(message) {
@@ -585,54 +880,82 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
     }
 
+    function rareTotal(items) {
+      return items.filter((item) => item.group === "rare").reduce((sum, item) => sum + probability(item, items), 0);
+    }
+
+    function setIntro() {
+      const mode = modes[activeMode];
+      const items = currentItems();
+      const hiddenTotal = rareTotal(items);
+
+      resultCard.classList.toggle("rare", false);
+      resultCard.classList.toggle("rain", activeMode === "rain");
+      tierEl.textContent = mode.label;
+      tierEl.style.background = activeMode === "rain" ? "#3a8fa5" : activeMode === "weekend" ? "#c98a20" : "#18191d";
+      probEl.textContent = hiddenTotal ? `隐藏款合计 ${formatProb(hiddenTotal)}` : "隐藏款关闭";
+      foodEl.textContent = mode.intro;
+      reasonEl.textContent = mode.hint;
+    }
+
+    function showResult(item, items) {
+      const itemProbability = probability(item, items);
+
+      resultCard.classList.toggle("rare", item.group === "rare");
+      resultCard.classList.toggle("rain", item.group === "rain");
+      foodEl.textContent = item.name;
+      tierEl.textContent = item.label;
+      tierEl.style.background = item.color;
+      probEl.textContent = `当前模式概率 ${formatProb(itemProbability)}`;
+      reasonEl.textContent = item.note;
+
+      if (item.group === "rare") recordRareWin(item);
+      showToast(`今天吃：${item.name}`);
+    }
+
+    function setMode(nextMode) {
+      activeMode = nextMode;
+      modeButtons.forEach((button) => button.classList.toggle("active", button.dataset.mode === activeMode));
+      drawWheel();
+      renderRareStrip();
+      renderMenu();
+      setIntro();
+    }
+
     function spin() {
       if (spinning) return;
-      const entries = currentEntries();
-      const picked = weightedPick(entries);
-      const pickedAngle = locateEntry(entries, picked);
-      const targetAtTop = 360 - pickedAngle;
-      const rounds = 5 + Math.floor(Math.random() * 3);
-      rotation += rounds * 360 + targetAtTop - (rotation % 360);
 
+      const items = currentItems();
+      const visualItems = buildVisualItems(items);
+      const picked = weightedPick(items);
+      const index = visualIndexFor(picked, visualItems);
+      const segmentDegrees = 360 / visualItems.length;
+      const centerDegrees = index * segmentDegrees + segmentDegrees / 2;
+      const targetAtTop = 360 - centerDegrees;
+      const extraTurns = 6 + Math.floor(Math.random() * 3);
+
+      rotation += extraTurns * 360 + targetAtTop - (rotation % 360);
       spinning = true;
       spinButton.disabled = true;
       spinButton.textContent = "转盘正在认真思考";
       canvas.style.transform = `rotate(${rotation}deg)`;
 
-      window.setTimeout(() => {
+      setTimeout(() => {
         spinning = false;
         spinButton.disabled = false;
         spinButton.textContent = "再转一次";
-        showResult(picked, entries);
-        showToast(`今天吃：${picked.food}`);
-      }, 4250);
-    }
-
-    function setMode(nextMode) {
-      mode = nextMode;
-      chips.forEach((chip) => chip.classList.toggle("active", chip.dataset.mode === mode));
-      const entries = currentEntries();
-      drawWheel(entries);
-      renderList(entries);
-      if (mode === "all") {
-        tierEl.textContent = "完整概率";
-        tierEl.style.background = "#202124";
-        probEl.textContent = "70 / 20 / 8 / 2 加权随机";
-        foodEl.textContent = "今天让概率替你点单";
-        reasonEl.textContent = "也可以先点下面的模式，只在某一类里抽。";
-      } else {
-        const tier = tiers.find((item) => item.id === mode);
-        tierEl.textContent = tier.name;
-        tierEl.style.background = tier.color;
-        probEl.textContent = `当前只抽 ${tier.totalWeight}% 这一组`;
-        foodEl.textContent = "当前模式已切换";
-        reasonEl.textContent = tier.reason;
-      }
+        showResult(picked, items);
+      }, 4450);
     }
 
     spinButton.addEventListener("click", spin);
     againButton.addEventListener("click", spin);
-    chips.forEach((chip) => chip.addEventListener("click", () => setMode(chip.dataset.mode)));
+    modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+    clearHistoryButton.addEventListener("click", () => {
+      saveHistory([]);
+      renderHistory();
+      showToast("隐藏款记录已清空");
+    });
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => {
@@ -640,7 +963,8 @@
       });
     }
 
-    setMode("all");
+    setMode("normal");
+    renderHistory();
   </script>
 </body>
 </html>
