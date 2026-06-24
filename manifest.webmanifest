@@ -1,0 +1,16 @@
+{
+  "name": "今天吃什么 - 上海工程技术大学吃饭转盘",
+  "short_name": "今天吃什么",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff5d9",
+  "theme_color": "#f7c948",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
